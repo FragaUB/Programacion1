@@ -1,6 +1,6 @@
 import json
 import visualizar_datos as vd
-
+import paquete_depachado as pd
 class Transporte:
     def __init__(self, _identificacion, _capacidad_max : float):
         self.identificacion = _identificacion
@@ -8,11 +8,14 @@ class Transporte:
         self.paquetes = []
         self.peso_actual = 0.0
 
-    def agregar_paquete(self, paquete):
-        if self.peso_actual + paquete.peso <= self.capacidad_max:
-            self.paquetes.append(paquete)
-            self.peso_actual += paquete.peso
-            return True
+    def agregar_paquete(self, paquetes):
+        for paquete in paquetes:
+            if self.peso_actual + paquete.peso <= self.capacidad_max:
+                self.paquetes.append(paquete)
+                self.peso_actual += paquete.peso
+                Nuevo_paquete_despachado = pd.PaqueteDespachado(self, paquete, self.identificacion, self.tipo)
+                pd.PaqueteDespachado.cargar_paquete_json(Nuevo_paquete_despachado)
+                return True
         return False
 
     def calcular_capacidad_disponible(self):
