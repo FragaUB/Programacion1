@@ -15,9 +15,9 @@ de seguridad de conservación.
 3. calcular_promedio_litros(ordeñes: list[dict]) -> float: Calcula
 la producción promedio de leche por vaca en el ordeñe.
 '''
+import random
 
 def simular_ordeñe(cantidad_vacas: int, turno: str) -> list[dict]:
-    import random
     ordeñes = []
     for vaca_id in range(1, cantidad_vacas + 1):
         litros = round(random.uniform(8.0, 25.0), 2)
@@ -26,7 +26,7 @@ def simular_ordeñe(cantidad_vacas: int, turno: str) -> list[dict]:
             "vaca_id": vaca_id,
             "litros": litros,
             "temperatura_tanque": temperatura_tanque,
-            "turno": turno
+            "turno": turno 
         }
         ordeñes.append(ordeñe)
     crear_archivo_ordeñe(ordeñe)

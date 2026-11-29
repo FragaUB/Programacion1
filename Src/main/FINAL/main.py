@@ -1,16 +1,9 @@
-import pandas as pd
-import transport as tr
+import menu as m
 
-class Main:
+class Main():
+    @staticmethod
     def main():
-        lista_paquetes = [("AA00", "Remeras", 500, "Creado", "Tierra del Fuego", "Pinamar"), 
-                            ("AA01", "Juguetes", 6000, "Creado", "Tierra del Fuego", "Pinamar"), 
-                            ("AA02", "Sabanas", 8000, "Creado", "Tierra del Fuego", "Pinamar"),
-                            ("AA04", "Reloj", 2500, "Creado", "Tierra del Fuego", "Pinamar"),
-                            ("AA05", "Pantalones", 500, "Creado", "Tierra del Fuego", "Pinamar"),
-                            ("AA05", "Cubiertos", 4500, "Creado", "Tierra del Fuego", "Pinamar")]
-        transportes : list = tr.main.upgrade_file_transport()
-        plantilla = pd.DataFrame(transportes)
-        print(plantilla)
-
-Main.main()
+        print("<<< Sistema logistico Ferroviario - FerroCargas >>>")
+        print("...Procediendo a la carga del menu principal")
+        m.Menu.cargar_menu_principal()
+Main.main() 

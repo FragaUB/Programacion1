@@ -1,0 +1,22 @@
+{
+    "trenes": [
+        {
+            "identificacion": "TR001",
+            "tipo": "Electrico",
+            "capacidad_max": 10000,
+            "Paquetes": []
+        },
+        {
+            "identificacion": "TR002",
+            "tipo": "Diesel",
+            "capacidad_max": 10000,
+            "Paquetes": []
+        },
+        {
+            "identificacion": "TR003",
+            "tipo": "Electrico",
+            "capacidad_max": 10000,
+            "Paquetes": []
+        }
+    ]
+}
