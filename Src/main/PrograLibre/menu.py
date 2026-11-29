@@ -1,18 +1,14 @@
-import visualizar_datos as vd
+import main.FINAL.gestion_json as vd
 import transporte as tr
 
-ARCHIVO_DATOS_TRENES = "Src\\main\\FINAL\\json\\trenes.json"
-ARCHIVO_DATOS_PAQUETES = "Src\\main\\FINAL\\json\\paquetes.json"
-ARCHIVO_DATOS_PAQUETES_DESPACHADOS = "Src\\main\\FINAL\\json\\paquetes_despachados.json"
-
 MENU_PRINCIPAL = {
-    "1": ("Ver trenes", lambda: vd.Visualizar_datos.visualizar_trenes(ARCHIVO_DATOS_TRENES)), # lISTO
-    "2": ("Ver paquetes embalados", lambda: vd.Visualizar_datos.visualizar_paquetes(ARCHIVO_DATOS_PAQUETES)), # LISTO
-    "3": ("Ver paquetes despachados", lambda: vd.Visualizar_datos.visualizar_paquetes_despachados(ARCHIVO_DATOS_PAQUETES_DESPACHADOS)),
+    "1": ("Ver trenes", lambda: vd.Visualizar_datos.visualizar_trenes()), # lISTO
+    "2": ("Ver paquetes embalados", lambda: vd.Visualizar_datos.visualizar_paquetes()), # LISTO
+    "3": ("Ver paquetes despachados", lambda: vd.Visualizar_datos.visualizar_paquetes_despachados()),
     "4": ("Despachar paquetes", None),
-    "5": ("Crear una formacion", tr.crear_formacion),
-    "6": ("Modificar formacion", tr.modificar_formacion),
-    "7": ("Eliminar formaciones", tr.eliminar_formacion),
+    "5": ("Crear una formacion", lambda: tr.crear_formacion()),
+    "6": ("Modificar formacion", lambda: tr.modificar_formacion()),
+    "7": ("Eliminar formaciones", lambda: tr.eliminar_formacion()),
 }
 
 class Menu():

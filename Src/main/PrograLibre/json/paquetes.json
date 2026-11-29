@@ -1,0 +1,23 @@
+{
+    "paquetes": 
+    [
+        {
+        "P001": {
+                "denominacion": "Electronica",
+                "peso": 2000
+            }
+        },
+        {
+        "P002": {
+                "denominacion": "Ropa",
+                "peso": 5000
+            }
+        },
+        {
+        "P003":{
+                "denominacion": "Alimentos",
+                "peso": 3000
+            }
+        }
+    ]
+}
