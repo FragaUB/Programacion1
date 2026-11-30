@@ -4,9 +4,9 @@ import ordeñe as gestion_ordeñe
 MENU_PRINCIPAL = {
     "1": ("Ver ordeñe", lambda: do_json.print_ordeñe.print_ordeñe()),
     "2": ("Simular ordeñe", lambda: gestion_ordeñe.ordeñe.simular_ordeñe()),
-    "4": ("Crear ordeñe", lambda: gestion_ordeñe.crud_ordeñe.agregar_vaca()),
-    "5": ("Modificar paramtros ordeñe", lambda: gestion_ordeñe.crud_ordeñe.editar_vaca()),
-    "6": ("Eliminar bovino", lambda: gestion_ordeñe.crud_ordeñe.eliminar_vaca()),
+    "3": ("Crear ordeñe", lambda: gestion_ordeñe.crud_ordeñe.agregar_vaca()),
+    "4": ("Modificar paramtros ordeñe", lambda: gestion_ordeñe.crud_ordeñe.editar_vaca()),
+    "5": ("Eliminar bovino", lambda: gestion_ordeñe.crud_ordeñe.eliminar_vaca()),
 }
 
 class Menu():
