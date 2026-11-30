@@ -5,14 +5,14 @@ ARCHIVO_ORDENE_DIR = "Src\\main\\FINALPROGRAMACION1\\Tambo\\ordeñe.json"
 
 class carga_jons():
     @staticmethod
-    def cargar_ordeñe() -> list:
+    def cargar_ordeñe() -> dict:
         if not os.path.exists(ARCHIVO_ORDENE_DIR):  #Aconsejado por la IA
-            return []
+            return {}
         try:
             with open(ARCHIVO_ORDENE_DIR, mode="r", encoding="utf-8") as archivo:
                 return json.load(archivo)
         except (json.JSONDecodeError, FileNotFoundError):
-            return []
+            return {}
 
 class print_ordeñe():
     @staticmethod

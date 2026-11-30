@@ -51,8 +51,8 @@ class crud_ordeñe():
 
     @staticmethod
     def editar_vaca() -> None:
-        id_vaca = crud_ordeñe.pedir_id()
         ordeñes = do_json.carga_jons.cargar_ordeñe()
+        id_vaca = crud_ordeñe.pedir_id()
         if not crud_ordeñe.vef_id(ordeñes, id_vaca):
             print("No se encontró una vaca con ese ID.")
             return
@@ -63,25 +63,25 @@ class crud_ordeñe():
         print(f"Temperatura anterior: {temperatura_anterior} °C")
         print(f"Nueva temperatura: {nueva_temperatura} °C")
                 
-        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñe, "w")
+        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñes, "w")
 
     @staticmethod
     def agregar_vaca() -> None:
-        id_vaca = crud_ordeñe.pedir_id()
         ordeñe = do_json.carga_jons.cargar_ordeñe()
+        id_vaca = crud_ordeñe.asignar_id(ordeñe)
         if crud_ordeñe.vef_id(ordeñe, id_vaca):
             print("No se puede agregar la vaca. El ID ya existe.")
             return
         litros_nuevos = crud_ordeñe.pedir_litros()
         temperatura_nueva = crud_ordeñe.pedir_temperatura()
         turno_nuevo = crud_ordeñe.pedir_turno()
-        ordene_nuevo = {
+        ordeñe[id_vaca] = {
             "id": id_vaca,
             "litros": litros_nuevos,
             "temperatura_tanque": temperatura_nueva,
             "turno": turno_nuevo
         }
-        do_json.guardar_json_ordeñe.guardar_ordeñe(ordene_nuevo, "w")
+        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñe, "w")
         print("\n¡Ordeñe agregado correctamente!")
 
     @staticmethod
@@ -94,6 +94,12 @@ class crud_ordeñe():
                 print("El ID no puede estar vacío.")
             except ValueError:
                 print("Error; Ingrese un valor valido")
+
+    @staticmethod
+    def asignar_id(ordeñe_dict : dict) -> str:
+        ultimo_id = max([int(clave.split("_")[1]) for clave in ordeñe_dict],default=0)
+        print(f">> ID asignado: {ultimo_id + 1}")
+        return f"VACA_{int(ultimo_id + 1):03d}"
 
     @staticmethod
     def vef_id(ordeñe: dict, id_vaca: str) -> bool:
