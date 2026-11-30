@@ -1,7 +1,7 @@
 import json
 import os
 
-ARCHIVO_ORDENE_DIR = "Src\\main\\FINALPROGRAMACION1\\Tambo\\ordeñe.py"
+ARCHIVO_ORDENE_DIR = "Src\\main\\FINALPROGRAMACION1\\Tambo\\ordeñe.json"
 
 class carga_jons():
     @staticmethod
@@ -17,16 +17,17 @@ class carga_jons():
 class print_ordeñe():
     @staticmethod
     def print_ordeñe() -> None:
-        DATOS_ARCHIVO : list = carga_jons.cargar_ordeñe()
-        for vaca in DATOS_ARCHIVO:
+        DATOS_ARCHIVO: dict = carga_jons.cargar_ordeñe()
+        for vaca in DATOS_ARCHIVO.values():
             print("------------------------------------")
             print(f"ID: {vaca['id']}")
             print(f"Litros: {vaca['litros']}")
             print(f"Temperatura: {vaca['temperatura_tanque']} °C")
             print(f"Turno: {vaca['turno']}")
+        print("------------------------------------")
 
 class guardar_json_ordeñe():
     @staticmethod
-    def guardar_ordeñe(ordeñe: list) -> None:
-        with open("ordene.json", mode="w", encoding="utf-8") as archivo:
+    def guardar_ordeñe(ordeñe: dict, tipo_accion: str) -> None:
+        with open(ARCHIVO_ORDENE_DIR, mode=tipo_accion, encoding="utf-8") as archivo:
             json.dump(ordeñe, archivo, indent=4, ensure_ascii=False)

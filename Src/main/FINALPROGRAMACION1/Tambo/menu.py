@@ -1,10 +1,12 @@
+import gestion_json as do_json
+import ordeñe as gestion_ordeñe
+
 MENU_PRINCIPAL = {
-    "1": ("Ver ordeñe", lambda: None),
-    "2": ("Simular ordeñe", lambda: None),
-    "3": ("Ver paquetes despachados", lambda: None),
-    "5": ("Crear ordeñe", None),
-    "6": ("Modificar paramtros ordeñe", None),
-    "7": ("Eliminar bovino", None),
+    "1": ("Ver ordeñe", lambda: do_json.print_ordeñe.print_ordeñe()),
+    "2": ("Simular ordeñe", lambda: gestion_ordeñe.ordeñe.simular_ordeñe()),
+    "3": ("Crear ordeñe", lambda: gestion_ordeñe.crud_ordeñe.agregar_vaca()),
+    "4": ("Modificar paramtros ordeñe", lambda: gestion_ordeñe.crud_ordeñe.editar_vaca()),
+    "5": ("Eliminar bovino", lambda: gestion_ordeñe.crud_ordeñe.eliminar_vaca()),
 }
 
 class Menu():
