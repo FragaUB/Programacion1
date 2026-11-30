@@ -1,7 +1,7 @@
 import json
 import os
 
-ARCHIVO_ORDENE_DIR = "Src\\main\\FINALPROGRAMACION1\\Tambo\\ordeñe.py"
+ARCHIVO_ORDENE_DIR = "Src\\main\\FINALPROGRAMACION1\\Tambo\\ordeñe.json"
 
 class carga_jons():
     @staticmethod
@@ -27,6 +27,6 @@ class print_ordeñe():
 
 class guardar_json_ordeñe():
     @staticmethod
-    def guardar_ordeñe(ordeñe: list) -> None:
-        with open("ordene.json", mode="w", encoding="utf-8") as archivo:
+    def guardar_ordeñe(ordeñe: list, tipo_accion: str) -> None:
+        with open(ARCHIVO_ORDENE_DIR, mode=tipo_accion, encoding="utf-8") as archivo:
             json.dump(ordeñe, archivo, indent=4, ensure_ascii=False)

@@ -3,23 +3,39 @@ import gestion_json as do_json
 
 class ordeñe():
     @staticmethod
-    def simular_ordeñe(cantidad_vacas: int, turno: str) -> list:
+    def pedir_cantidad() -> int:
+        while True:
+            try:
+                    cant = int(input(">> Ingrese la cantidad de vacas a gestionar: "))
+                    if cant > 0:
+                        return cant
+                    else:
+                        return
+            except ValueError:
+                print("No se puede ingresar caracteres no numericos:")
+
+    @staticmethod
+    def simular_ordeñe() -> None:
+        cantidad_vacas = ordeñe.pedir_cantidad()
+        turno_nuevo = crud_ordeñe.pedir_turno()
         ordeñes = []
         for vaca_id in range(1, cantidad_vacas + 1):
             litros = round(random.uniform(8.0, 25.0), 2)
             temperatura_tanque = round(random.uniform(3.0, 7.0), 2)
-            ordeñe = {
+            registro_ordeñe = {
                 "id": f"VACA_{vaca_id:03d}",
                 "litros": litros,
                 "temperatura_tanque": temperatura_tanque,
-                "turno": turno
+                "turno": turno_nuevo
             }
-            ordeñes.append(ordeñe)
-        return ordeñes
+            ordeñes.append(registro_ordeñe)
+        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñes, "w")
+        print("Ckeckpoint post crear lista")
 
 class crud_ordeñe():
     @staticmethod
-    def eliminar_vaca(ordeñe: list) -> None:
+    def eliminar_vaca() -> None:
+        ordeñe = do_json.carga_jons.cargar_ordeñe()
         id_vaca = crud_ordeñe.pedir_id()
         if not crud_ordeñe.vef_id(ordeñe, id_vaca):
             print("No se encontró una vaca con ese ID.")
@@ -30,10 +46,12 @@ class crud_ordeñe():
                 ordeñe.remove(vaca)
                 print(f"\nLa vaca {id_vaca} fue eliminada correctamente.")
                 break
-        do_json.guardar_json_ordeñe(ordeñe)
+        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñe, "w")
 
-    def editar_vaca(ordeñe: list) -> None:
+    @staticmethod
+    def editar_vaca() -> None:
         id_vaca = crud_ordeñe.pedir_id()
+        ordeñe = do_json.carga_jons.cargar_ordeñe()
         if not crud_ordeñe.vef_id(ordeñe, id_vaca):
             print("No se encontró una vaca con ese ID.")
             return
@@ -47,10 +65,12 @@ class crud_ordeñe():
                 print(f"Temperatura anterior: {temperatura_anterior} °C")
                 print(f"Nueva temperatura: {nueva_temperatura} °C")
                 break
-        do_json.guardar_json_ordeñe(ordeñe)
+        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñe, "w")
 
-    def agregar_vaca(ordeñe: list) -> None:
+    @staticmethod
+    def agregar_vaca() -> None:
         id_vaca = crud_ordeñe.pedir_id()
+        ordeñe = do_json.carga_jons.cargar_ordeñe()
         if crud_ordeñe.vef_id(ordeñe, id_vaca):
             print("No se puede agregar la vaca. El ID ya existe.")
             return
@@ -64,9 +84,10 @@ class crud_ordeñe():
             "turno": turno_nuevo
         }
         ordeñe.append(ordene_nuevo)
-        do_json.guardar_ordeñe(ordeñe)
+        do_json.guardar_json_ordeñe.guardar_ordeñe(ordeñe, "a")
         print("\n¡Ordeñe agregado correctamente!")
 
+    @staticmethod
     def pedir_id() -> str:
         while True:
             try:
@@ -77,13 +98,14 @@ class crud_ordeñe():
             except ValueError:
                 print("Error; Ingrese un valor valido")
 
+    @staticmethod
     def vef_id(ordeñe: list, id_vaca: str) -> bool:
         for vaca in ordeñe:
             if vaca["id"] == id_vaca:
                 return True
         return False
 
-
+    @staticmethod
     def pedir_litros() -> float:
         while True:
             try:
@@ -94,6 +116,7 @@ class crud_ordeñe():
             except ValueError:
                 print("Error: debe ingresar un valor numérico.")
 
+    @staticmethod
     def pedir_temperatura() -> float:
         while True:
             try:
@@ -103,11 +126,20 @@ class crud_ordeñe():
                 print("La temperatura debe ser mayor a cero.")
             except ValueError:
                 print("Error: debe ingresar un valor numérico.")
-
+    
+    @staticmethod
     def pedir_turno() -> str:
         while True:
-            turno_opciones = ("Mañana", "Tarde")
-            turno = input(">> Ingrese el turno (Mañana/Tarde): ").strip().lower()
-            if turno in turno_opciones:
-                return turno
-            print("Error: debe ingresar Mañana o Tarde.")
+            try:
+                turno_opciones = ("Mañana", "Tarde")
+                turno = int(input(">> Ingrese el turno (1. Mañana/ 2. Tarde): "))
+                if turno == 1:
+                    return turno_opciones[0]
+                elif turno == 2:
+                    return turno_opciones[1]
+                else:
+                    print("Opcion no valida!")
+                    print("Error: debe ingresar Mañana o Tarde.")
+                    return
+            except ValueError:
+                print("No se puede valores por fuera de lo numerico")

@@ -1,0 +1,45 @@
+[
+    {
+        "id": "VACA_001",
+        "litros": 19.56,
+        "temperatura_tanque": 6.76,
+        "turno": "Mañana"
+    },
+    {
+        "id": "VACA_002",
+        "litros": 23.32,
+        "temperatura_tanque": 6.21,
+        "turno": "Mañana"
+    },
+    {
+        "id": "VACA_003",
+        "litros": 12.03,
+        "temperatura_tanque": 5.0,
+        "turno": "Mañana"
+    }
+][
+    {
+        "id": "VACA_001",
+        "litros": 19.56,
+        "temperatura_tanque": 6.76,
+        "turno": "Mañana"
+    },
+    {
+        "id": "VACA_002",
+        "litros": 23.32,
+        "temperatura_tanque": 6.21,
+        "turno": "Mañana"
+    },
+    {
+        "id": "VACA_003",
+        "litros": 12.03,
+        "temperatura_tanque": 5.0,
+        "turno": "Mañana"
+    },
+    {
+        "id": "VACA_004",
+        "litros": 10.0,
+        "temperatura_tanque": 2.0,
+        "turno": "Mañana"
+    }
+]
