@@ -59,15 +59,6 @@ def pedir_turno() -> str:
             return turno
         print("Error: debe ingresar Mañana o Tarde.")
 
-def cargar_ordeñe() -> list:
-    if not os.path.exists("ordene.json"):  #Aconsejado por la IA
-        return []
-    try:
-        with open("ordene.json", mode="r", encoding="utf-8") as archivo:
-            return json.load(archivo)
-    except (json.JSONDecodeError, FileNotFoundError):
-        return []
-
 def guardar_ordeñe(ordeñe: list) -> None:
     with open("ordene.json", mode="w", encoding="utf-8") as archivo:
         json.dump(ordeñe, archivo, indent=4, ensure_ascii=False)
@@ -133,19 +124,7 @@ def eliminar_vaca(ordeñe: list) -> None:
             break
     guardar_ordeñe(ordeñe)
 
-def simular_ordeñe(cantidad_vacas: int, turno: str) -> list:
-    ordeñes = []
-    for vaca_id in range(1, cantidad_vacas + 1):
-        litros = round(random.uniform(8.0, 25.0), 2)
-        temperatura_tanque = round(random.uniform(3.0, 7.0), 2)
-        ordeñe = {
-            "id": f"VACA_{vaca_id:03d}",
-            "litros": litros,
-            "temperatura_tanque": temperatura_tanque,
-            "turno": turno
-        }
-        ordeñes.append(ordeñe)
-    return ordeñes
+
 
 def main() -> None:
     ordeñe = cargar_ordeñe()

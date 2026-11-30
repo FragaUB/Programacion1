@@ -1,0 +1,32 @@
+import json
+import os
+
+ARCHIVO_ORDENE_DIR = "Src\\main\\FINALPROGRAMACION1\\Tambo\\ordeñe.py"
+
+class carga_jons():
+    @staticmethod
+    def cargar_ordeñe() -> list:
+        if not os.path.exists(ARCHIVO_ORDENE_DIR):  #Aconsejado por la IA
+            return []
+        try:
+            with open(ARCHIVO_ORDENE_DIR, mode="r", encoding="utf-8") as archivo:
+                return json.load(archivo)
+        except (json.JSONDecodeError, FileNotFoundError):
+            return []
+
+class print_ordeñe():
+    @staticmethod
+    def print_ordeñe() -> None:
+        DATOS_ARCHIVO : list = carga_jons.cargar_ordeñe()
+        for vaca in DATOS_ARCHIVO:
+            print("------------------------------------")
+            print(f"ID: {vaca['id']}")
+            print(f"Litros: {vaca['litros']}")
+            print(f"Temperatura: {vaca['temperatura_tanque']} °C")
+            print(f"Turno: {vaca['turno']}")
+
+class guardar_json_ordeñe():
+    @staticmethod
+    def guardar_ordeñe(ordeñe: list) -> None:
+        with open("ordene.json", mode="w", encoding="utf-8") as archivo:
+            json.dump(ordeñe, archivo, indent=4, ensure_ascii=False)
